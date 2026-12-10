@@ -52,7 +52,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05}
 
 /* NAV */
 .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1120px,calc(100% - 28px));
-  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;
   background:rgba(15,21,19,.72);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .nav-name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;text-decoration:none}
 .nav-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft);animation:pulse 2.4s infinite}
@@ -60,8 +60,6 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05}
 .nav-links{display:flex;gap:4px;font-size:14px}
 .nav-links a{text-decoration:none;color:var(--muted);padding:8px 14px;border-radius:999px;transition:.2s}
 .nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--panel-2)}
-.nav-cta{text-decoration:none;font-size:14px;font-weight:600;background:var(--amber);color:#14100A;padding:9px 18px;border-radius:999px;transition:.2s}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,165,36,.3)}
 
 /* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;transition:.2s;border:1px solid var(--line-2);cursor:pointer}
@@ -278,7 +276,7 @@ section{padding:110px 0}
   .links{grid-template-columns:1fr 1fr}
   .track{grid-template-columns:1fr}
   .step{border-right:0;border-bottom:1px solid var(--line)}
-  .nav-links{display:none}
+  .nav-links a{padding:8px 10px}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
@@ -299,6 +297,7 @@ section{padding:110px 0}
   .chan{flex-wrap:wrap}
   .chan .btn{margin-left:0}
   .foot{flex-direction:column;gap:8px}
+  .nav-links{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -319,7 +318,6 @@ section{padding:110px 0}
     <a href="#content">AI content</a>
     <a href="#toolkit">Toolkit</a>
   </div>
-  <a class="nav-cta" href="#contact">Hire me</a>
 </nav>
 
 <header class="hero" id="top">
