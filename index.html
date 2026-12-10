@@ -75,7 +75,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05}
 .hero{padding:150px 0 70px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--line-2)}
+.who img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--line-2)}
 .who .n{font-weight:600}
 .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--mint);margin-top:3px}
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
@@ -169,6 +169,23 @@ section{padding:110px 0}
 .shot img{width:100%;transition:transform .5s}
 .shot:hover img{transform:scale(1.03)}
 
+/* ABOUT */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.portrait{position:relative;max-width:420px;width:100%}
+.portrait .ph{border-radius:22px;overflow:hidden;border:1px solid var(--line-2);aspect-ratio:4/5;position:relative;z-index:1}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s}
+.portrait:hover img{transform:scale(1.03)}
+.portrait::before{content:"";position:absolute;inset:0;border-radius:22px;border:1px solid var(--amber);transform:translate(16px,16px);z-index:0}
+.portrait .tag{position:absolute;z-index:2;left:-14px;bottom:28px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;font-family:var(--mono);font-size:12px;color:var(--mint);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.about h2{font-size:clamp(30px,3.6vw,46px);margin-top:16px}
+.about h2 .serif{color:var(--amber)}
+.about p{color:var(--muted);font-size:17px;margin-top:18px;max-width:600px}
+.about p b{color:var(--text);font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:600px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg-2)}
+.fact .a{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.fact .b{margin-top:4px;font-weight:500}
+
 /* PRINCIPLES */
 .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .pr{border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;background:var(--bg-2);transition:.25s}
@@ -252,7 +269,8 @@ section{padding:110px 0}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:980px){
-  .hero-grid,.sec-head,.aradhya{grid-template-columns:1fr}
+  .hero-grid,.sec-head,.aradhya,.about{grid-template-columns:1fr}
+  .portrait{margin:0 auto 10px;max-width:340px}
   .sec-head p{justify-self:start}
   .case-body{grid-template-columns:1fr}
   .case-col{border-right:0;border-bottom:1px solid var(--line)}
@@ -273,7 +291,8 @@ section{padding:110px 0}
   .case-col{padding:24px 22px}
   .case-flow{padding:14px 8px 0;overflow-x:auto}
   .case-flow .flow svg{min-width:720px}
-  .principles,.kit,.links,.shorts{grid-template-columns:1fr}
+  .principles,.kit,.links,.shorts,.facts{grid-template-columns:1fr}
+  .portrait .tag{left:8px}
   .short{aspect-ratio:4/5}
   .gal{grid-template-columns:1fr 1fr}
   .wf{grid-template-columns:1fr}
@@ -294,6 +313,7 @@ section{padding:110px 0}
 <nav class="nav" aria-label="Main">
   <a class="nav-name" href="#top"><span class="nav-dot"></span>Nyathakani Saideep</a>
   <div class="nav-links">
+    <a href="#about">About</a>
     <a href="#work">Workflows</a>
     <a href="#approach">Approach</a>
     <a href="#content">AI content</a>
@@ -351,6 +371,27 @@ section{padding:110px 0}
     </div>
   </div>
 </header>
+
+<section id="about" style="padding-bottom:40px">
+  <div class="wrap about">
+    <div class="portrait rv">
+      <div class="ph"><img src="assets/saideep.jpg" alt="Portrait of Nyathakani Saideep" loading="lazy"></div>
+      <div class="tag">● Open to roles · relocate</div>
+    </div>
+    <div class="rv">
+      <div class="eyebrow"><span class="idx">00</span> About</div>
+      <h2>Hi, I'm Saideep. <span class="serif">I learn by shipping.</span></h2>
+      <p>I graduated in <b>Civil Engineering</b> in 2025 and taught myself AI building by doing it. In January 2025 I started an AI storytelling channel from zero and grew it to <b>180M+ views</b> by running every stage myself.</p>
+      <p>Then I joined the <b>100xEngineers AI Builder cohort</b> and turned the same habit, taking something from idea to shipped alone, into GenAI products built in <b>n8n and Supabase</b>. I care most about the unglamorous part: what the workflow does when the input is wrong.</p>
+      <div class="facts">
+        <div class="fact"><div class="a">Based in</div><div class="b">Warangal, Telangana</div></div>
+        <div class="fact"><div class="a">Relocation</div><div class="b">Open to relocate</div></div>
+        <div class="fact"><div class="a">Focus</div><div class="b">n8n · RAG · Supabase</div></div>
+        <div class="fact"><div class="a">Email</div><div class="b"><a href="mailto:sainyathakani2004@gmail.com" style="text-decoration:none">sainyathakani2004@gmail.com</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="work">
   <div class="wrap">
@@ -582,7 +623,7 @@ section{padding:110px 0}
     <h2 class="rv" style="margin-top:18px">Need an AI workflow <span class="serif">that doesn't break?</span></h2>
     <p class="rv">Open to AI automation roles, n8n and no-code builds, and AI content work. Based in Warangal, open to relocate.</p>
     <div class="links rv">
-      <a class="lk" href="mailto:hasmywish2004@gmail.com"><div><div class="a">Email</div><div class="b">Write to me</div></div><span class="arr">↗</span></a>
+      <a class="lk" href="mailto:sainyathakani2004@gmail.com"><div><div class="a">Email</div><div class="b">Write to me</div></div><span class="arr">↗</span></a>
       <a class="lk" href="https://www.linkedin.com/in/saideep-nyathakani-18b5a0342" target="_blank" rel="noopener"><div><div class="a">LinkedIn</div><div class="b">saideep-nyathakani</div></div><span class="arr">↗</span></a>
       <a class="lk" href="https://github.com/hasmywish2004" target="_blank" rel="noopener"><div><div class="a">GitHub</div><div class="b">hasmywish2004</div></div><span class="arr">↗</span></a>
       <a class="lk" href="https://www.youtube.com/channel/UCGL8fU19pJadLigcb5O8ANA" target="_blank" rel="noopener"><div><div class="a">YouTube</div><div class="b">Telugu.Ai.Stories</div></div><span class="arr">↗</span></a>
@@ -717,7 +758,7 @@ document.querySelectorAll('.case').forEach(c=>c.addEventListener('pointermove',e
 /* ---------- active nav link ---------- */
 const links=[...document.querySelectorAll('.nav-links a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['work','approach','content','toolkit'].forEach(id=>so.observe(document.getElementById(id)));
+['about','work','approach','content','toolkit'].forEach(id=>so.observe(document.getElementById(id)));
 </script>
 </body>
 </html>
